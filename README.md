@@ -1,76 +1,30 @@
-# Project Dashboard
+# WorkStream
 
-A modern, responsive project management dashboard built with React 18, TypeScript, and Vite.
+A modern project management dashboard built with React and TypeScript. Efficiently manage projects, track team progress, and maintain project timelines in an intuitive interface.
 
+## Features
 
-## 🚀 Features
+- Project portfolio management with status tracking
+- Team collaboration and task assignment
+- Advanced filtering and search capabilities
+- Real-time progress tracking and status updates
+- Responsive design for desktop and mobile
+- Dark mode support
+- Persistent filters and user preferences
 
-- **Project List View**: Display all projects with advanced search and status filter functionality
-- **Status Filtering**: Filter projects by status (Active, Completed, On Hold, or All)
-- **Smart Date Display**: Shows days remaining, overdue status, and formatted dates with visual indicators
-- **Auto-Hide Navbar**: Navbar automatically hides on scroll down and reappears on scroll up with smooth transitions
-- **Responsive Dashboard Layout**: Professional layout that adapts beautifully to all screen sizes
-  - Mobile: "+ New" button appears beside "Projects" title
-  - Desktop: Standard layout with button on the right
-- **Project Detail View**: Detailed view of individual projects with team information and progress tracking
-- **Team Management**: Team members with Indian names, roles, and profile picture initials
-- **Real-time Search**: Filter projects by name, description, or team members
-- **Dark/Light/System Theme**: Beautiful theme toggle with smooth transitions (bottom-right corner)
-- **Smooth Animations**: Professional shimmer effects, fade-in, and slide animations
-- **Accessibility**: ARIA labels, keyboard navigation, and semantic HTML
-- **Custom Hooks**: Clean state management with `useProjects` hook
-- **Routing**: Client-side routing with React Router v6
-- **Testing**: Comprehensive test coverage with Vitest and React Testing Library
-
-## 📦 Tech Stack
-
-- **React 18+** - Modern React with hooks
-- **TypeScript** - Type-safe code
-- **Vite** - Fast build tool and dev server
-- **React Router v6** - Client-side routing
-- **Tailwind CSS** - Utility-first CSS framework
-- **shadcn/ui** - High-quality UI components
-- **next-themes** - Theme management (dark/light/system mode)
-- **Vitest** - Fast unit testing
-- **React Testing Library** - User-centric testing
-- **Lucide React** - Beautiful icon library
-- **date-fns** - Modern date utility library for date formatting and calculations
-
-## 🏗️ Project Structure
-
-```
-src/
-├── components/          # Reusable UI components
-│   ├── ProjectCard.tsx  # Individual project card with shimmer effects
-│   ├── ProjectList.tsx  # Grid of project cards
-│   ├── SearchBar.tsx    # Search input component
-│   ├── TaskList.tsx     # Task list component
-│   ├── ThemeToggle.tsx  # Dark/light/system theme switcher
-│   └── ui/              # shadcn/ui components
-├── hooks/              # Custom React hooks
-│   └── useProjects.ts  # Project data management
-├── pages/              # Route pages
-│   ├── ListPage.tsx    # Main project list view
-│   ├── DetailPage.tsx  # Project detail view
-│   └── NotFound.tsx    # 404 page
-├── __tests__/          # Test files
-│   └── ProjectsList.test.tsx
-└── App.tsx             # Main app component with routing and theme provider
-```
-
-## 🛠️ Setup Instructions
+## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ and npm installed
-- Git (optional)
+- Node.js 18 or higher
+- npm 9 or higher
 
 ### Installation
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/kalaldk/project-dashboard.git
-cd project-dashboard
+git clone https://github.com/kalaldk/workstream.git
+cd workstream
 ```
 
 2. Install dependencies:
@@ -80,45 +34,61 @@ npm install
 
 3. Start the development server:
 ```bash
-npm run dev
+npm start
 ```
 
-The app will be available at `http://localhost:3000`
+The application will be available at `http://localhost:5173`
 
-### Available Scripts
+### Build for Production
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run test` - Run tests
-- `npm run test:ui` - Run tests with UI
-- `npm run lint` - Run ESLint
-
-## 🧪 Testing
-
-The project includes comprehensive tests using Vitest and React Testing Library. Tests cover:
-
-- Component rendering
-- Search/filter functionality
-- Empty states
-- Accessibility features
-- User interactions
-
-Run tests with:
 ```bash
-npm run test
+npm run build
 ```
 
-## ♿ Accessibility Features
+## Technology Stack
 
-- Semantic HTML elements (`<main>`, `<header>`, `<nav>`)
-- ARIA labels for interactive elements
-- ARIA live regions for dynamic content updates
-- Keyboard navigation support
-- Focus management
-- Screen reader friendly
-- Theme toggle with accessible dropdown menu
-- Color scheme attributes for proper browser rendering
+- React 18
+- TypeScript
+- TailwindCSS
+- React Router
+- Radix UI Components
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── common/       # Shared components
+│   ├── layouts/      # Layout components
+│   ├── projects/     # Project-related components
+│   └── ui/          # UI components
+├── hooks/           # Custom React hooks
+├── lib/            # Utilities and helpers
+├── pages/          # Route pages
+└── __tests__/      # Test files
+```
+
+## Available Scripts
+
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm run lint` - Run ESLint
+- `npm run lint:fix` - Fix ESLint issues
+- `npm run format` - Format code with Prettier
+- `npm test` - Run tests
+- `npm run test:watch` - Run tests in watch mode
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🎨 Design System
 

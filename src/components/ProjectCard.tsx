@@ -12,16 +12,21 @@ interface ProjectCardProps {
 }
 
 const statusColors = {
-  active: 'bg-blue-500 dark:bg-blue-600 text-white shadow-md',
-  completed: 'bg-green-500 dark:bg-green-600 text-white shadow-md',
-  'on-hold': 'bg-gray-400 dark:bg-gray-600 text-white shadow-md',
+  active: 'bg-gradient-to-r from-indigo-500 to-indigo-600 dark:from-indigo-600 dark:to-indigo-700 text-white shadow-lg',
+  complete: 'bg-gradient-to-r from-emerald-500 to-teal-600 dark:from-emerald-600 dark:to-teal-700 text-white shadow-lg',
+  hold: 'bg-gradient-to-r from-amber-500 to-orange-500 dark:from-amber-600 dark:to-orange-600 text-white shadow-lg',
 };
 
-// Border colors match status badge colors
 const statusBorderColors = {
-  active: 'border-l-blue-500 dark:border-l-blue-600',
-  completed: 'border-l-green-500 dark:border-l-green-600',
-  'on-hold': 'border-l-gray-400 dark:border-l-gray-600',
+  active: 'border-l-4 border-indigo-500 dark:border-indigo-600',
+  complete: 'border-l-4 border-emerald-500 dark:border-emerald-600',
+  hold: 'border-l-4 border-amber-500 dark:border-amber-600',
+};
+
+const statusCardBg = {
+  active: 'bg-gradient-to-br from-indigo-50/50 to-indigo-100/30 dark:from-indigo-950/30 dark:to-indigo-900/20',
+  complete: 'bg-gradient-to-br from-emerald-50/50 to-teal-100/30 dark:from-emerald-950/30 dark:to-teal-900/20',
+  hold: 'bg-gradient-to-br from-amber-50/50 to-orange-100/30 dark:from-amber-950/30 dark:to-orange-900/20',
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
@@ -36,12 +41,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
   dueDate.setHours(0, 0, 0, 0);
 
   const daysRemaining = differenceInDays(dueDate, today);
-  const isOverdue = isPast(dueDate) && !isToday(dueDate) && project.status !== 'completed';
+  const isOverdue = isPast(dueDate) && !isToday(dueDate) && project.status !== 'complete';
   const isDueToday = isToday(dueDate);
 
   const getDaysText = () => {
-    if (project.status === 'completed') {
-      return 'Completed';
+    if (project.status === 'complete') {
+      return 'Complete';
     }
     if (isDueToday) {
       return 'Due today';
@@ -59,8 +64,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
   };
 
   const getDateColor = () => {
-    if (project.status === 'completed') {
-      return 'text-green-600 dark:text-green-400';
+    if (project.status === 'complete') {
+      return 'text-emerald-600 dark:text-emerald-400';
     }
     if (isOverdue) {
       return 'text-red-600 dark:text-red-400';
@@ -85,12 +90,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card
       className={cn(
-        'group relative cursor-pointer h-full w-full flex flex-col border-l-4 overflow-hidden',
+        'group relative cursor-pointer h-full w-full flex flex-col overflow-hidden',
         'transition-all duration-300 ease-out',
-        'hover:shadow-2xl hover:scale-[1.02] hover:border-l-8',
+        'hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1',
         'animate-in fade-in slide-in-from-bottom-4 duration-500',
-        'bg-card/50 backdrop-blur-sm',
-        statusBorderColors[project.status]
+        'border-2 shadow-lg backdrop-blur-sm',
+        statusBorderColors[project.status],
+        statusCardBg[project.status]
       )}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -99,13 +105,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
       aria-label={`View details for ${project.name}`}
     >
       <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none z-0">
-        <div className="w-full h-full bg-gradient-to-r from-transparent via-white/20 dark:via-white/10 to-transparent" />
+        <div className="w-full h-full bg-gradient-to-r from-transparent via-white/30 dark:via-white/15 to-transparent" />
       </div>
 
       <div className="relative z-10">
         <CardHeader className="pb-3 flex-shrink-0">
           <div className="flex items-start justify-between gap-3">
-            <CardTitle className="text-lg font-bold group-hover:text-primary transition-colors duration-300 line-clamp-1">
+            <CardTitle className="text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-300 line-clamp-1">
               {project.name}
             </CardTitle>
             <Badge className={cn('shrink-0 text-xs font-semibold transition-transform duration-300 group-hover:scale-110', statusColors[project.status])}>
@@ -117,24 +123,24 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </p>
         </CardHeader>
 
-        <CardContent className="space-y-4 flex-grow flex flex-col justify-between">
-          <div className="space-y-2">
+        <CardContent className="space-y-4 flex-grow flex flex-col justify-between p-6">
+          <div className="space-y-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground font-semibold">Progress</span>
-              <span className="font-bold text-foreground">{project.progress}%</span>
+              <span className="text-muted-foreground font-semibold uppercase tracking-wide">Progress</span>
+              <span className="font-bold text-foreground text-sm">{project.progress}%</span>
             </div>
-            <Progress value={project.progress} className="h-2.5 shadow-sm" />
+            <Progress value={project.progress} className="h-3 shadow-inner" />
           </div>
 
-          <div className="space-y-2 pt-2 border-t">
+          <div className="space-y-3 pt-3 border-t border-border/50">
             <div className="flex items-center gap-4 text-xs text-muted-foreground min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">
-                <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-400 flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                 <span className="truncate font-medium">{completedTasks}/{totalTasks} tasks</span>
               </div>
 
               <div className="flex items-center gap-1.5 flex-shrink-0">
-                <Users className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <Users className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 <span className="font-medium">{project.team.length}</span>
               </div>
             </div>

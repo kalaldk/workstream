@@ -15,9 +15,9 @@ export function ProjectList({ projects, searchQuery }: ProjectListProps) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="relative mb-6">
-          <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl animate-pulse" />
-          <div className="relative bg-primary/10 rounded-full p-6">
-            <Icon className="h-16 w-16 text-primary/70" strokeWidth={1.5} />
+          <div className="absolute inset-0 bg-teal-500/20 rounded-full blur-2xl animate-pulse" />
+          <div className="relative bg-gradient-to-br from-teal-500/10 to-indigo-500/10 rounded-full p-6">
+            <Icon className="h-16 w-16 text-teal-600 dark:text-teal-400" strokeWidth={1.5} />
           </div>
         </div>
         <h3 className="text-2xl font-bold mb-2 text-foreground">

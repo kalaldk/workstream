@@ -8,6 +8,7 @@ import ListPage from "./pages/ListPage";
 import DetailPage from "./pages/DetailPage";
 import NotFound from "./pages/NotFound";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { ScrollToTop } from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<ListPage />} />
             <Route path="/project/:id" element={<DetailPage />} />

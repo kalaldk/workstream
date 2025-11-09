@@ -11,15 +11,15 @@ import { TaskList } from '@/components/TaskList';
 import { cn } from '@/lib/utils';
 
 const statusColors = {
-  active: 'bg-blue-500 dark:bg-blue-600 text-white',
-  completed: 'bg-green-500 dark:bg-green-600 text-white',
-  'on-hold': 'bg-gray-400 dark:bg-gray-600 text-white',
+  active: 'bg-gradient-to-r from-indigo-500 to-indigo-600 dark:from-indigo-600 dark:to-indigo-700 text-white shadow-lg',
+  completed: 'bg-gradient-to-r from-emerald-500 to-teal-600 dark:from-emerald-600 dark:to-teal-700 text-white shadow-lg',
+  'on-hold': 'bg-gradient-to-r from-amber-500 to-orange-500 dark:from-amber-600 dark:to-orange-600 text-white shadow-lg',
 };
 
 const priorityColors = {
   high: 'text-red-600 dark:text-red-400',
-  medium: 'text-yellow-600 dark:text-yellow-400',
-  low: 'text-gray-600 dark:text-gray-400',
+  medium: 'text-amber-600 dark:text-amber-400',
+  low: 'text-slate-600 dark:text-slate-400',
 };
 
 export default function DetailPage() {
@@ -70,7 +70,7 @@ export default function DetailPage() {
   const todoTasks = project.tasks.filter(t => t.status === 'todo').length;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       <header className="border-b bg-card shadow-sm border-border animate-in slide-in-from-top duration-300">
         <div className="container mx-auto px-6 py-4">
           <Button
@@ -103,16 +103,16 @@ export default function DetailPage() {
       <main className="container mx-auto px-6 py-6">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8 space-y-6">
-            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300">
+            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-300 border-2 shadow-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none z-0">
-                <div className="w-full h-full bg-gradient-to-r from-transparent via-white/10 dark:via-white/5 to-transparent" />
+                <div className="w-full h-full bg-gradient-to-r from-transparent via-indigo-100/20 dark:via-indigo-900/20 to-transparent" />
               </div>
               <div className="relative z-10">
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div>
                       <CardTitle className="flex items-center gap-2">
-                        <ListTodo className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                        <ListTodo className="h-5 w-5 text-teal-600 dark:text-teal-400 transition-transform duration-300 group-hover:scale-110" />
                         Tasks
                       </CardTitle>
                       <CardDescription className="mt-1">
@@ -133,14 +133,14 @@ export default function DetailPage() {
           </div>
 
           <div className="lg:col-span-4 space-y-6">
-            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-450">
+            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-450 border-2 shadow-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none z-0">
-                <div className="w-full h-full bg-gradient-to-r from-transparent via-white/10 dark:via-white/5 to-transparent" />
+                <div className="w-full h-full bg-gradient-to-r from-transparent via-teal-100/20 dark:via-teal-900/20 to-transparent" />
               </div>
               <div className="relative z-10">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <TrendingUp className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                    <TrendingUp className="h-4 w-4 text-teal-600 dark:text-teal-400 transition-transform duration-300 group-hover:scale-110" />
                     Progress
                   </CardTitle>
                 </CardHeader>
@@ -173,15 +173,14 @@ export default function DetailPage() {
               </div>
             </Card>
 
-            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-600">
-              {/* Shimmer effect on hover */}
+            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-600 border-2 shadow-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none z-0">
-                <div className="w-full h-full bg-gradient-to-r from-transparent via-white/10 dark:via-white/5 to-transparent" />
+                <div className="w-full h-full bg-gradient-to-r from-transparent via-indigo-100/20 dark:via-indigo-900/20 to-transparent" />
               </div>
               <div className="relative z-10">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <Calendar className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                    <Calendar className="h-4 w-4 text-teal-600 dark:text-teal-400 transition-transform duration-300 group-hover:scale-110" />
                     Timeline
                   </CardTitle>
                 </CardHeader>
@@ -211,15 +210,14 @@ export default function DetailPage() {
               </div>
             </Card>
 
-            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-750">
-              {/* Shimmer effect on hover */}
+            <Card className="group relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 delay-750 border-2 shadow-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none z-0">
-                <div className="w-full h-full bg-gradient-to-r from-transparent via-white/10 dark:via-white/5 to-transparent" />
+                <div className="w-full h-full bg-gradient-to-r from-transparent via-emerald-100/20 dark:via-emerald-900/20 to-transparent" />
               </div>
               <div className="relative z-10">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <Users className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                    <Users className="h-4 w-4 text-indigo-600 dark:text-indigo-400 transition-transform duration-300 group-hover:scale-110" />
                     Team
                   </CardTitle>
                   <CardDescription>
@@ -236,7 +234,7 @@ export default function DetailPage() {
                           key={index}
                           className="flex items-center gap-2 text-sm transition-transform duration-300 hover:translate-x-1"
                         >
-                          <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center font-medium text-primary text-xs transition-transform duration-300 hover:scale-110">
+                          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-teal-500/20 to-indigo-500/20 flex items-center justify-center font-medium text-teal-700 dark:text-teal-300 text-xs transition-transform duration-300 hover:scale-110">
                             {initials}
                           </div>
                           <span>{member}</span>
