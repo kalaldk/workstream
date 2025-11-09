@@ -6,7 +6,6 @@ const NotFound = () => {
 
   useEffect(() => {
     document.title = '404 - Page Not Found';
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
 
     return () => {
       document.title = 'Project Dashboard - Manage Your Projects';

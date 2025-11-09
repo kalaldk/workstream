@@ -67,10 +67,10 @@ src/
 
 ### Installation
 
-1. Clone the repository (or download the code):
+1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd vite-react-mini-app
+git clone https://github.com/kalaldk/project-dashboard.git
+cd project-dashboard
 ```
 
 2. Install dependencies:
